@@ -1,6 +1,6 @@
 # Parcel Vault
 
-An intentionally insecure offline lab for CodeRabbit Deep Scan. **Do not deploy or use with real data.** All inputs are synthetic. Node 22 or newer is sufficient. Run `npm test` for a local smoke test, or `npm start` to create a sample parcel in memory. No external packages, credentials, cloud resources, or network access are needed.
+An intentionally insecure offline lab for CodeRabbit Deep Scan. **Do not deploy or use with real data.** All inputs are synthetic. Use Node 22 or newer and run `npm ci --ignore-scripts` to install the pinned TweetNaCl receiver dependency. Run `npm test` for a smoke test or `npm start` to create a sample parcel in memory. Neither command needs credentials, cloud resources or network access.
 
 ## Operating assumptions
 

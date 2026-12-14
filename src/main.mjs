@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from "node:crypto"
 import { sealReceipt } from "./archive.mjs"
-import { newPeer, transferKey } from "./transfer.mjs"
+import { newPeer, transferKey, receiveKey } from "./transfer.mjs"
 import { signRelease, verifyRelease } from "./releases.mjs"
 import { issuePickup, receiptDigest, acceptReceipt } from "./report.mjs"
 import { authenticateTransfer } from "./control.mjs"
@@ -19,4 +19,7 @@ for (const client of ["desktop", "kiosk"]) {
 }
 if (!acceptReceipt(receipt, JSON.parse(manifest).digest)) throw Error("Invalid receipt")
 issuePickup(receipt)
-console.log("Transfer tag", authenticateTransfer(parcel.data, key))
+const tag = authenticateTransfer(parcel.data, key)
+const received = receiveKey(receiver.privateKey, sender.publicKey)
+if (authenticateTransfer(parcel.data, received) !== tag) throw Error("Transfer rejected")
+console.log("Transfer tag", tag)

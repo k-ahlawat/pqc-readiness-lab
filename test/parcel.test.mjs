@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { generateKeyPairSync } from "node:crypto"
-import { newPeer, transferKey } from "../src/transfer.mjs"
+import { newPeer, transferKey, receiveKey } from "../src/transfer.mjs"
 import { signRelease, verifyRelease } from "../src/releases.mjs"
 import { sealReceipt } from "../src/archive.mjs"
 import { authenticateTransfer } from "../src/control.mjs"
@@ -23,5 +23,5 @@ test("both peers authenticate the encrypted parcel", () => {
   const a = newPeer()
   const b = newPeer()
   assert.equal(authenticateTransfer(data, transferKey(a.privateKey,b.publicKey)),
-    authenticateTransfer(data, transferKey(b.privateKey,a.publicKey)))
+    authenticateTransfer(data, receiveKey(b.privateKey,a.publicKey)))
 })

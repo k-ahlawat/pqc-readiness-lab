@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "dependencies": {
+    "tweetnacl": "1.0.3"
+  },
   "engines": {
     "node": ">=22"
   },
