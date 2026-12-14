@@ -1,0 +1,11 @@
+{
+  "provider": "SamplePay",
+  "endpoint": "payments.example.invalid",
+  "service": "transaction dispute exports",
+  "confidentialityYears": 8,
+  "providerAttestation": {
+    "asOf": "2026-12-01",
+    "supportedKeyExchangeGroups": ["X25519"],
+    "tenantCanOverride": false
+  }
+}

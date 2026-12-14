@@ -1,6 +1,10 @@
 # Parcel Vault
 
-An intentionally insecure offline lab for CodeRabbit Deep Scan. **Do not deploy or use with real data.** All inputs are synthetic. Use Node 22 or newer and run `npm ci --ignore-scripts` to install the pinned TweetNaCl receiver dependency. Run `npm test` for a smoke test or `npm start` to create a sample parcel in memory. Neither command needs credentials, cloud resources or network access.
+An intentionally insecure offline lab for CodeRabbit Deep Scan. **Do not deploy or use with real data.** All inputs are synthetic. Use the Node version in `.nvmrc` and run `npm ci --ignore-scripts`. Run `npm test` for smoke tests, `npm start` for one parcel, or `npm run workloads` for all current Node jobs. After installation, these commands need no credentials, cloud resources or network access.
+
+Each file imported by `src/workloads.mjs` represents an independent application or customer workflow. TLS sessions use paired in-memory streams and a temporary test certificate. The payment contract is fictional. The local office exporter has a separate runtime pin in `deploy/legacy-client`. The reporting image uses system OpenSSL. The Python warehouse runs with `python warehouse/sync.py` after installing `requirements.txt` in an isolated environment.
+
+The Terraform output models the listener policy without provisioning infrastructure. The CI file documents how installer artifacts are signed in this scenario. It is deliberately disconnected from GitHub Actions. Treat both as examples of intended configuration only.
 
 ## Operating assumptions
 
