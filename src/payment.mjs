@@ -1,4 +1,7 @@
 import { readFileSync } from "node:fs"
-const agreement = JSON.parse(readFileSync(new URL("../deploy/payment-provider.json",import.meta.url)))
-const exportJob = {recipient:agreement.endpoint, groups:agreement.providerAttestation.supportedKeyExchangeGroups, body:"Synthetic dispute"}
-console.log("Queued offline payment export", exportJob.recipient, exportJob.groups)
+import { send } from "../transport/channel.mjs"
+const contract = JSON.parse(readFileSync(new URL("../deploy/payment-provider.json",import.meta.url)))
+// The provider controls its endpoint. Reproduce the attested policy on the in-memory peer.
+const provider = {ecdhCurve:contract.providerAttestation.supportedKeyExchangeGroups.join(":")}
+console.log("Sending dispute to",contract.endpoint)
+await send(Buffer.from("Synthetic dispute"), {}, provider)

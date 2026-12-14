@@ -15,4 +15,12 @@ if __name__ == "__main__":
     a, b = X25519PrivateKey.generate(), X25519PrivateKey.generate()
     nonce = os.urandom(12)
     stock = session(a, b).encrypt(nonce, b"sample stock", None)
-    assert session(b, a).decrypt(nonce, stock, None) == b"sample stock"
+    # The retention unit keeps the public transcripts and encrypted inventory for ten years.
+    # Both warehouses use this single protection layer for the retained record.
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+    with TemporaryDirectory() as archive:
+        path = Path(archive) / "stock.bin"
+        path.write_bytes(a.public_key().public_bytes_raw() + b.public_key().public_bytes_raw() + nonce + stock)
+        stored = path.read_bytes()
+        assert session(b, a).decrypt(stored[64:76], stored[76:], None) == b"sample stock"

@@ -11,5 +11,8 @@ const license = {
 function kioskAccepts(record) {
   return createVerify("SHA256").update(data).verify(original.publicKey, record.legacy)
 }
-if (!verify(null, data, modern.publicKey, license.current) || !kioskAccepts(license)) throw Error("Bad license")
-console.log("Kiosk accepted license")
+// Two independent consumers. The old kiosk receives only its original field.
+const kioskEnabled = kioskAccepts({legacy:license.legacy})
+console.log("Kiosk feature access", kioskEnabled)
+const mobileEnabled = verify(null, data, modern.publicKey, license.current)
+console.log("Mobile feature access", mobileEnabled)

@@ -15,6 +15,7 @@
   },
   "scripts": {
     "start": "node src/main.mjs",
+    "installer": "sh ci/installer.sh",
     "workloads": "node src/workloads.mjs",
     "test": "node --test"
   }

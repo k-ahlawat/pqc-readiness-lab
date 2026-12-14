@@ -4,7 +4,9 @@ An intentionally insecure offline lab for CodeRabbit Deep Scan. **Do not deploy 
 
 Each file imported by `src/workloads.mjs` represents an independent application or customer workflow. TLS sessions use paired in-memory streams and a temporary test certificate. The payment contract is fictional. The local office exporter has a separate runtime pin in `deploy/legacy-client`. The reporting image uses system OpenSSL. The Python warehouse runs with `python warehouse/sync.py` after installing `requirements.txt` in an isolated environment.
 
-The Terraform output models the listener policy without provisioning infrastructure. The CI file documents how installer artifacts are signed in this scenario. It is deliberately disconnected from GitHub Actions. Treat both as examples of intended configuration only.
+The local receipts listener reads the Terraform JSON policy directly. The payment client runs against an in-memory provider configured from the sample contract. The offline installer pipeline runs via `npm run installer` with OpenSSL and tar. It produces and verifies an installer in temporary storage. No cloud resources or GitHub Actions are used.
+
+Confidentiality requirements apply to the contents of the warehouse archive and report uploads for ten years. No additional protection is assumed beyond the mechanisms in these examples. The lab shortens storage to the lifetime of each demo process.
 
 ## Operating assumptions
 
